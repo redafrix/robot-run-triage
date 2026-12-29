@@ -9,7 +9,8 @@ import sys
 import tempfile
 import unittest
 
-from scripts import triage
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "robot-run-triage"))
+from scripts import triage  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLE = ROOT / "examples" / "orchard.csv"
@@ -74,7 +75,7 @@ class ExampleTests(unittest.TestCase):
             [
                 sys.executable,
                 "-B",
-                str(ROOT / "scripts" / "triage.py"),
+                str(ROOT / "robot-run-triage" / "scripts" / "triage.py"),
                 str(SAMPLE),
                 "--baseline",
                 "A",
@@ -253,7 +254,7 @@ class UnseenCases(unittest.TestCase):
                 [
                     sys.executable,
                     "-B",
-                    str(ROOT / "scripts" / "triage.py"),
+                    str(ROOT / "robot-run-triage" / "scripts" / "triage.py"),
                     str(source),
                     "--baseline",
                     "A",

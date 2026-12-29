@@ -11,7 +11,7 @@ With Python 3.9 or newer, run these commands from a terminal.
 ```sh
 git clone https://github.com/redafrix/robot-run-triage.git
 cd robot-run-triage
-python3 scripts/triage.py examples/orchard.csv --baseline A --candidate B
+python3 robot-run-triage/scripts/triage.py examples/orchard.csv --baseline A --candidate B
 ```
 
 The [sample CSV](examples/orchard.csv) contains **synthetic data only**. See its [full Markdown report](examples/report.md), or add `--json` to get all trial IDs and exact counts for downstream analysis.
@@ -48,22 +48,6 @@ From **122 rows**, the helper removes the two duplicate copies and quarantines b
 2. Recover the missing outcomes for `B-h06` and `B-h07`. Across all retained B hardware runs, the failure rate could be anywhere from 1/9 to 3/9.
 3. Re-run both policies with matched conditions and seeds. On hardware only daylight has labels for both policies, with one failure in five labeled runs each. A hardware ranking would be premature.
 
-## Use it in Codex
-
-After reviewing the files, copy this repository to a new skill directory. These commands start from the cloned repository and leave an existing installation untouched.
-
-```sh
-destination="${CODEX_HOME:-$HOME/.codex}/skills/robot-run-triage"
-mkdir -p "$(dirname "$destination")"
-mkdir "$destination" && cp -R SKILL.md agents scripts references "$destination/"
-```
-
-Open a new Codex session in the repository and try this prompt.
-
-> Use $robot-run-triage on examples/orchard.csv. Compare baseline A to candidate B. A failure is an unsuccessful pick. Alarms are timely warnings from a shadow monitor. Explain the largest change and name three runs to inspect.
-
-For your own data, follow the [six-column input contract](references/input.md). Use one row per trial. Blank or unknown values are preserved as unknowns. Keep real logs outside the repository. The command-line helper reads one local file and writes to standard output. Review your tool's data controls before sharing any logs with an AI tool.
-
 ## What testing changed
 
 - A holdout with one scene exclusive to policy A flipped the conclusion before any reweighting. The report now shows an intermediate comparison that keeps the original trial counts on shared scenes.
@@ -76,3 +60,19 @@ Run the suite from the repository root with `python3 -B -m unittest discover -s 
 The estimates describe the recorded trials. Wilson intervals assume independent observations. Matched comparisons require the same definition of failure and warning window on both sides. A monitor that intervenes can change the outcome it was meant to predict. Use independent labels for those trials or mark them unknown.
 
 Built with Codex for reviewing robotics experiments.
+
+## Use it in Codex
+
+After reviewing the files, copy the [skill folder](robot-run-triage/SKILL.md) into a new local directory. These commands start from the cloned repository and leave an existing installation untouched.
+
+```sh
+destination="${CODEX_HOME:-$HOME/.codex}/skills/robot-run-triage"
+mkdir -p "$(dirname "$destination")"
+mkdir "$destination" && cp -R robot-run-triage/. "$destination/"
+```
+
+Open a new Codex session in the repository and try this prompt.
+
+> Use $robot-run-triage on examples/orchard.csv. Compare baseline A to candidate B. A failure is an unsuccessful pick. Alarms are timely warnings from a shadow monitor. Explain the largest change and name three runs to inspect.
+
+For your own data, follow the [six-column input contract](robot-run-triage/references/input.md). Use one row per trial. Blank or unknown values are preserved as unknowns. Keep real logs outside the repository. The command-line helper reads one local file and writes to standard output. Review your tool's data controls before sharing any logs with an AI tool.
