@@ -1,0 +1,4 @@
+interface:
+  display_name: "Robot Run Triage"
+  short_description: "Compare robot policies across scenes, alarms and trial mixes"
+  default_prompt: "Use $robot-run-triage to compare these robot trials and identify which runs to replay first."
